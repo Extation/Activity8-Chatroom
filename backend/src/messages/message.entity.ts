@@ -12,6 +12,15 @@ export class Message {
   @Column({ type: 'varchar', length: 255 })
   userName: string;
 
+  @Column({ type: 'varchar', nullable: true })
+  messageType: string; // 'text', 'system', 'image', 'video'
+
+  @Column({ type: 'text', nullable: true })
+  fileUrl: string; // URL for uploaded files
+
+  @Column({ type: 'boolean', default: false })
+  isSystemMessage: boolean;
+
   @ManyToOne(() => Chatroom, (chatroom) => chatroom.messages, { onDelete: 'CASCADE' })
   chatroom: Chatroom;
 

@@ -11,14 +11,17 @@ export class ChatroomService {
     private chatroomRepository: Repository<Chatroom>,
   ) {}
 
-  async create(createChatroomDto: CreateChatroomDto): Promise<Chatroom> {
-    const chatroom = this.chatroomRepository.create(createChatroomDto);
+  async create(createChatroomDto: CreateChatroomDto, userId: string): Promise<Chatroom> {
+    const chatroom = this.chatroomRepository.create({
+      ...createChatroomDto,
+      creatorId: userId,
+    });
     return this.chatroomRepository.save(chatroom);
   }
 
   async findAll(): Promise<Chatroom[]> {
     return this.chatroomRepository.find({
-      relations: ['messages'],
+      relations: ['messages', 'creator'],
       order: { createdAt: 'DESC' },
     });
   }
